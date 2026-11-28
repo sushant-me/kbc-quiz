@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ko Bancha Crorepati? — The Millionaire Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="start-screen" class="screen active">
+    <div class="start-inner">
+      <div class="logo">
+        <div class="logo-ring"></div>
+        <h1 class="logo-title">KO BANCHA<br />CROREPATI?</h1>
+      </div>
+      <p class="tagline">The Millionaire Quiz · Play. Win. Get on the board.</p>
+
+      <form id="start-form" class="start-form">
+        <label class="name-label" for="player-name">Your Name</label>
+        <input id="player-name" type="text" maxlength="20" placeholder="Enter your name..." autocomplete="off" />
+        <button type="submit" class="btn btn-gold" id="start-btn">
+          <span class="btn-glow"></span>START GAME
+        </button>
+      </form>
+
+      <button class="btn btn-ghost" id="show-leaderboard">🏆 Leaderboard</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <div id="game-screen" class="screen">
+    <button class="ladder-toggle" id="ladder-toggle">💰</button>
+
+    <!-- Money ladder -->
+    <aside class="ladder" id="ladder"></aside>
+
+    <main class="game-area">
+      <div class="topbar">
+        <div class="chip player-chip">👤 <span id="player-label">Player</span></div>
+        <div class="timer" id="timer">
+          <span id="timer-num">30</span>
+        </div>
+        <div class="chip bank-chip">💰 <span id="bank-label">Rs. 0</span></div>
+      </div>
+
+      <div class="question-card" id="question-card">
+        <div class="q-number" id="q-number">Question 1 / 10</div>
+        <div class="q-text" id="q-text">Loading…</div>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="lifelines-row">
+        <button class="lifeline" id="lf-fifty" title="50:50 — removes two wrong answers">✂️ 50:50</button>
+        <button class="lifeline" id="lf-audience" title="Audience Poll — ask the audience">👥 Audience</button>
+        <button class="lifeline" id="lf-phone" title="Phone a Friend — call a friend">📞 Phone</button>
+      </div>
+
+      <div class="lock-bar" id="lock-bar">
+        <span class="lock-question">Lock your answer?</span>
+        <button class="btn btn-lock-yes" id="lock-yes">🔒 FINAL ANSWER</button>
+        <button class="btn btn-lock-no" id="lock-no">Change</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div id="result-screen" class="screen">
+    <div class="result-inner" id="result-inner">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <h1 class="result-title" id="result-title">Congratulations!</h1>
+      <p class="result-sub" id="result-sub">You won</p>
+      <div class="result-money" id="result-money">Rs. 0</div>
+      <p class="result-save" id="result-save">Saving your score…</p>
+
+      <div class="result-leaderboard" id="result-leaderboard"></div>
+
+      <div class="result-actions">
+        <button class="btn btn-gold" id="play-again">PLAY AGAIN</button>
+        <button class="btn btn-ghost" id="home-btn">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LEADERBOARD MODAL ============ -->
+  <div class="modal" id="leaderboard-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">✕</button>
+      <h2 class="modal-title">🏆 Leaderboard</h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Lifeline overlay (audience / phone) -->
+  <div class="modal" id="lifeline-modal">
+    <div class="modal-card modal-small">
+      <button class="modal-close" id="lifeline-close">✕</button>
+      <h2 class="modal-title" id="lifeline-title">Audience Poll</h2>
+      <div class="modal-body" id="lifeline-body"></div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
